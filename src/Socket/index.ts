@@ -37,10 +37,14 @@ export const startSession = async (
     const { state, saveCreds } = await useMultiFileAuthState(
       path.resolve(CREDENTIALS.DIR_NAME, sessionId + CREDENTIALS.PREFIX)
     );
-    let browser_end = Browsers.macOS(["WaApi", "Safari", "3.0"])
+    // let browser_end = Browsers.macOS(["WaApi", "Safari", "3.0"])
+    let browser_end = Browsers.macOS("WaApi");
+
     switch(BROWSERS_DISPLAY.BROWSERS){
       case "macOS":
-        browser_end = Browsers.macOS(["WaApi", "Safari", "3.0"])
+        // browser_end = Browsers.macOS(["WaApi", "Safari", "3.0"])
+        let browser_end = Browsers.macOS("WaApi");
+
         break
       default:
           browser_end = [BROWSERS_DISPLAY.BROWSERS ?? "WaApi", "Safari", "3.0"]
